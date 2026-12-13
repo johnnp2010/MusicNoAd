@@ -1081,7 +1081,7 @@ impl App {
         theme::set_font_choice(&dev_var("YTM_FONT").map(str::to_owned).or_else(|| get("font")).unwrap_or_default());
         let discord_enabled = false;
         let remote_enabled = get("remote_enabled").is_some_and(|v| v == "1");
-        let app_icon = crate::appicon::load(backend.data_dir());
+        let app_icon = crate::appicon::CLASSIC;
         let offline_playlist_scope = backend.playlist_cache_scope();
         let offline_playlists = offline_playlists::Snapshots::load(backend.data_dir(), offline_playlist_scope.as_ref());
         let wgpu_renderer = crate::renderer::load(backend.data_dir()) == crate::renderer::Renderer::Wgpu;
