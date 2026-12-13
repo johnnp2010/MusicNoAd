@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 //! Automatic updates from GitHub releases.
 //!
 //! The installed app (Inno Setup, per-user) checks the latest release at startup and

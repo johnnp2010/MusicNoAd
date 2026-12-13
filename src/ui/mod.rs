@@ -965,9 +965,12 @@ pub struct App {
     /// Updates from the nightly channel rather than stable.
     update_nightly: bool,
     /// When the last automatic update check ran (app time, s).
+    #[allow(dead_code)]
     update_checked: Option<f64>,
+    #[allow(dead_code)]
     update_announced: bool,
     /// The last version a packaged copy said was out, so it says so once per version.
+    #[allow(dead_code)]
     update_seen: Option<String>,
     /// Release notes dialog (update ready, or "See all notes").
     notes_dialog: Option<notes::NotesDialog>,
