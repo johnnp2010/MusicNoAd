@@ -1,0 +1,23 @@
+name: MusicNoAd
+options:
+  bundleIdPrefix: com.johnnp2010
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  MusicNoAd:
+    type: application
+    platform: iOS
+    sources:
+      - path: MusicNoAd
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.johnnp2010.musicnoad
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: MusicNoAd/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""

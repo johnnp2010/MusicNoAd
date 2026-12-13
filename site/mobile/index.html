@@ -109,17 +109,17 @@
     <section class="card" id="ios">
       <div class="card__head">
         <h2>iPhone &amp; iPad (iOS)</h2>
-        <span class="badge">Web App / PWA</span>
+        <span class="badge">Standalone IPA</span>
       </div>
-      <p>Apple restricts direct APK-style downloads on iOS, so you can install MusicNoAd as a Home Screen Web App right from Safari:</p>
+      <p>Standalone MusicNoAd iOS app with built-in ad blocker, background audio playback, and no redirect to the App Store.</p>
       <ol class="steps">
-        <li>Tap <b>Open YouTube Music</b> below in <b>Safari</b> (or Brave Browser for built-in ad blocking &amp; background audio on iOS).</li>
-        <li>Tap the <b>Share</b> button at the bottom of Safari.</li>
-        <li>Choose <b>Add to Home Screen</b> to pin it like a native app.</li>
+        <li>Download <b>MusicNoAd-ios.ipa</b> below.</li>
+        <li>Install it onto your iPhone/iPad using <b>AltStore</b>, <b>SideStore</b>, <b>Sideloadly</b>, or <b>TrollStore</b>.</li>
+        <li>Open <b>Settings → General → VPN &amp; Device Management</b> and trust the app if prompted.</li>
       </ol>
       <div class="actions">
-        <a class="btn btn--primary" href="https://music.youtube.com" rel="noopener">Open YouTube Music</a>
-        <a class="btn btn--ghost" href="https://brave.com/download/" rel="noopener">Get Brave for iOS (Ad-free + BG)</a>
+        <a class="btn btn--primary" id="ipa-btn" href="https://github.com/johnnp2010/MusicNoAd/releases/latest/download/MusicNoAd-ios.ipa">Download iOS IPA</a>
+        <a class="btn btn--ghost" href="https://github.com/johnnp2010/MusicNoAd/releases/latest" rel="noopener">All releases</a>
       </div>
     </section>
   </div>
@@ -130,10 +130,17 @@
     .then(rel => {
       if (!rel || !rel.assets) return;
       const apk = rel.assets.find(a => /\.apk$/i.test(a.name));
-      if (!apk) return;
-      const btn = document.getElementById("apk-btn");
-      btn.href = apk.browser_download_url;
-      btn.textContent = `Download Android APK (${(apk.size / 1048576).toFixed(1)} MB)`;
+      if (apk) {
+        const btn = document.getElementById("apk-btn");
+        btn.href = apk.browser_download_url;
+        btn.textContent = `Download Android APK (${(apk.size / 1048576).toFixed(1)} MB)`;
+      }
+      const ipa = rel.assets.find(a => /\.ipa$/i.test(a.name));
+      if (ipa) {
+        const btn = document.getElementById("ipa-btn");
+        btn.href = ipa.browser_download_url;
+        btn.textContent = `Download iOS IPA (${(ipa.size / 1048576).toFixed(1)} MB)`;
+      }
     })
     .catch(() => {});
 </script>

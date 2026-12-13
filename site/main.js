@@ -558,6 +558,7 @@ void main(){
       windows: { x86: find(/setup-[\d.]+\.exe$/i), arm: find(/setup-[\d.]+-arm64\.exe$/i) },
       macos: { arm: find(/setup-[\d.]+-macos-aarch64\.dmg$/i), x86: find(/setup-[\d.]+-macos-x86_64\.dmg$/i) },
       android: find(/\.apk$/i),
+      ios: find(/\.ipa$/i),
     };
     const show = (os, file) => {
       if (!file) return;
@@ -568,6 +569,7 @@ void main(){
     show("windows", builds.windows.x86);
     show("macos", builds.macos.arm);
     show("android", builds.android);
+    show("ios", builds.ios);
     // Linux keeps the releases page: its card names formats (.deb, .rpm, Arch, AppImage) that no single file matches.
     navigator.userAgentData?.getHighEntropyValues?.(["architecture"]).then((h) => {
       if (os === "windows" && h.architecture === "arm") show("windows", builds.windows.arm);

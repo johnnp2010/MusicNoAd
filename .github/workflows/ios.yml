@@ -1,0 +1,60 @@
+name: iOS IPA
+
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build unsigned iOS app
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project MusicNoAd.xcodeproj \
+            -scheme MusicNoAd \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/MusicNoAd.app Payload/
+          zip -qry MusicNoAd-ios.ipa Payload
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ios-ipa
+          path: MusicNoAd-ios.ipa
+          if-no-files-found: error
+
+      - name: Attach IPA to latest GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag=$(gh release view --json tagName -q .tagName 2>/dev/null || true)
+          if [ -n "$tag" ]; then
+            gh release upload "$tag" MusicNoAd-ios.ipa --clobber
+          else
+            echo "No published release found yet; IPA is available in workflow artifacts."
+          fi

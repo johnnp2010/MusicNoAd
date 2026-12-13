@@ -69,7 +69,7 @@
       - any-glob-to-any-file:
           - "src/{autostart,update}.rs"
           - src/ui/notes.rs
-          - "{android/**,installer/**,linux/**,macos/**,flake.nix,.github/workflows/release.yml,.github/workflows/android.yml}"
+          - "{android/**,ios/**,installer/**,linux/**,macos/**,flake.nix,.github/workflows/release.yml,.github/workflows/android.yml,.github/workflows/ios.yml}"
 
 "area: website":
   - changed-files:
