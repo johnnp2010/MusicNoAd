@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 //! Settings › Connections › Discord: what the Rich Presence card shows, and a preview of it.
 
 use egui::{Align2, Color32, Id, Layout, Rect, RichText, Sense, Ui, UiBuilder, Vec2, pos2, vec2};

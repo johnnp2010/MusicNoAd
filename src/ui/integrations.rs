@@ -5,7 +5,7 @@ use std::time::Duration;
 
 use crate::backend;
 
-use super::{App, dev_var, notes, updatable};
+use super::{App, updatable};
 
 impl App {
     pub(super) fn set_discord_enabled(&mut self, _enabled: bool) {

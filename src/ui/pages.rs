@@ -1963,6 +1963,7 @@ fn library(app: &mut App, ui: &mut Ui, tab: LibTab, now: f64) {
 
 /// Settings' categories, listed in groups down the side of its sheet.
 #[derive(Clone, Copy, PartialEq, Eq, Default)]
+#[allow(dead_code)]
 pub(super) enum SettingsTab {
     Playback,
     Sound,

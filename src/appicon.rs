@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 //! Settings › App icon: alternative icons for the window, the tray and the Start menu,
 //! desktop and pinned taskbar shortcuts that launch this exe. The exe's own embedded
 //! icon (Explorer's file view) stays the classic one. On Linux, the app's menu entry
