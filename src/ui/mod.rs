@@ -1309,7 +1309,7 @@ impl App {
             update_nightly: get("update_channel")
                 .filter(|_| !crate::update::flatpak())
                 .map_or_else(|| crate::update::is_nightly(&crate::update::build_version()), |v| v == "nightly"),
-            close_to_tray: get("close_to_tray").is_some_and(|v| v == "1"),
+            close_to_tray: get("close_to_tray").is_none_or(|v| v == "1"),
             autostart: crate::autostart::Start::from_key(&get("autostart").unwrap_or_default()),
             autostart_error: None,
             start_hidden: Some(crate::autostart::Start::from_key(&get("autostart").unwrap_or_default()))

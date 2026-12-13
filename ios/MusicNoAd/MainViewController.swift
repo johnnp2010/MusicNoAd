@@ -1,3 +1,4 @@
+import AVFoundation
 import UIKit
 import WebKit
 
@@ -13,10 +14,13 @@ final class MainViewController: UIViewController, WKNavigationDelegate {
       // Keep audio running when app is backgrounded or screen locks
       try {
         Object.defineProperty(document, 'hidden', { get: () => false, configurable: true });
+        Object.defineProperty(document, 'webkitHidden', { get: () => false, configurable: true });
         Object.defineProperty(document, 'visibilityState', { get: () => 'visible', configurable: true });
-        document.addEventListener('visibilitychange', function(e) {
-          e.stopImmediatePropagation();
-        }, true);
+        Object.defineProperty(document, 'webkitVisibilityState', { get: () => 'visible', configurable: true });
+        ['visibilitychange', 'webkitvisibilitychange', 'pagehide', 'blur'].forEach(function(evt) {
+          document.addEventListener(evt, function(e) { e.stopImmediatePropagation(); }, true);
+          window.addEventListener(evt, function(e) { e.stopImmediatePropagation(); }, true);
+        });
       } catch (e) {}
 
       // Hide promo banners, upgrade dialogs, and ad overlays
@@ -76,10 +80,17 @@ final class MainViewController: UIViewController, WKNavigationDelegate {
 
         let userScript = WKUserScript(
             source: adBlockScript,
-            injectionTime: .atDocumentEnd,
+            injectionTime: .atDocumentStart,
             forMainFrameOnly: false
         )
         config.userContentController.addUserScript(userScript)
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(keepPlayingInBackground),
+            name: UIApplication.didEnterBackgroundNotification,
+            object: nil
+        )
 
         webView = WKWebView(frame: .zero, configuration: config)
         webView.translatesAutoresizingMaskIntoConstraints = false
@@ -111,6 +122,21 @@ final class MainViewController: UIViewController, WKNavigationDelegate {
                     self?.webView.load(URLRequest(url: url))
                 }
             }
+        }
+    }
+
+    @objc private func keepPlayingInBackground() {
+        try? AVAudioSession.sharedInstance().setActive(true)
+        let resumeJS = """
+        (function() {
+          const v = document.querySelector('video, audio');
+          if (v && v.paused && v.currentTime > 0 && !v.ended) {
+            v.play().catch(function(){});
+          }
+        })();
+        """
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
+            self?.webView?.evaluateJavaScript(resumeJS, completionHandler: nil)
         }
     }
 

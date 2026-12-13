@@ -55,10 +55,13 @@ class MainActivity : AppCompatActivity() {
               // Keep playback alive when screen locks or app is backgrounded
               try {
                 Object.defineProperty(document, 'hidden', { get: () => false, configurable: true });
+                Object.defineProperty(document, 'webkitHidden', { get: () => false, configurable: true });
                 Object.defineProperty(document, 'visibilityState', { get: () => 'visible', configurable: true });
-                document.addEventListener('visibilitychange', function(e) {
-                  e.stopImmediatePropagation();
-                }, true);
+                Object.defineProperty(document, 'webkitVisibilityState', { get: () => 'visible', configurable: true });
+                ['visibilitychange', 'webkitvisibilitychange', 'pagehide', 'freeze', 'blur'].forEach(function(evt) {
+                  document.addEventListener(evt, function(e) { e.stopImmediatePropagation(); }, true);
+                  window.addEventListener(evt, function(e) { e.stopImmediatePropagation(); }, true);
+                });
               } catch (e) {}
 
               // Hide promo/upgrade banners and ad containers
@@ -182,6 +185,13 @@ class MainActivity : AppCompatActivity() {
                 )
             }
         }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        // Keep WebView timers and audio active when app goes to background or screen locks
+        webView.onResume()
+        webView.resumeTimers()
     }
 
     override fun onDestroy() {
