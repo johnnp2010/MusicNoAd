@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MusicNoAd Mobile · Android &amp; iOS</title>
+<meta name="theme-color" content="#060b14">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MusicNoAd">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<style>
+  :root {
+    --bg: #060b14;
+    --card: rgba(210, 232, 255, 0.045);
+    --line: rgba(210, 232, 255, 0.14);
+    --ink: #edf4ff;
+    --muted: #98aec9;
+    --accent: #0ea5e9;
+    --cyan: #22d3ee;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(90% 60% at 50% 0%, rgba(14, 165, 233, 0.25), transparent 65%),
+      var(--bg);
+    color: var(--ink);
+    font: 400 15.5px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: 28px 18px 56px;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .back:hover { color: var(--ink); }
+  .hero { text-align: center; margin-bottom: 32px; }
+  .hero img {
+    width: 84px; height: 84px; border-radius: 22px; margin: 0 auto 16px;
+    display: block; box-shadow: 0 14px 36px rgba(14, 165, 233, 0.35);
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(28px, 6vw, 38px); letter-spacing: -0.03em; }
+  .sub { margin: 0 auto; max-width: 520px; color: var(--muted); }
+  .grid { display: grid; gap: 16px; margin-top: 28px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 22px; padding: 24px;
+  }
+  .card__head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .badge {
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(14, 165, 233, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .card h2 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+  .card p { margin: 8px 0 16px; color: var(--muted); }
+  .steps { margin: 0 0 18px; padding-left: 20px; color: var(--ink); }
+  .steps li { margin-bottom: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  }
+  .btn--primary {
+    background: #fff; color: #06101c;
+    box-shadow: 0 10px 28px -8px rgba(56, 189, 248, 0.65);
+  }
+  .btn--ghost {
+    background: rgba(255, 255, 255, 0.05); border-color: var(--line); color: var(--ink);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Back to MusicNoAd</a>
+
+  <div class="hero">
+    <img src="../icon-192.png" alt="MusicNoAd">
+    <h1>MusicNoAd Mobile</h1>
+    <p class="sub">Listen to YouTube Music on Android and iPhone with background playback and ad blocking.</p>
+  </div>
+
+  <div class="grid">
+    <section class="card" id="android">
+      <div class="card__head">
+        <h2>Android</h2>
+        <span class="badge">APK Direct</span>
+      </div>
+      <p>Native Android app with built-in YouTube ad blocker and background audio playback when your screen is off.</p>
+      <ol class="steps">
+        <li>Download <b>MusicNoAd-android.apk</b> below.</li>
+        <li>Open the downloaded file and allow <b>Install unknown apps</b> if prompted.</li>
+        <li>Launch <b>MusicNoAd</b> and sign in with your Google account (optional).</li>
+      </ol>
+      <div class="actions">
+        <a class="btn btn--primary" id="apk-btn" href="https://github.com/johnnp2010/MusicNoAd/releases/latest/download/MusicNoAd-android.apk">Download Android APK</a>
+        <a class="btn btn--ghost" href="https://github.com/johnnp2010/MusicNoAd/releases/latest" rel="noopener">All releases</a>
+      </div>
+    </section>
+
+    <section class="card" id="ios">
+      <div class="card__head">
+        <h2>iPhone &amp; iPad (iOS)</h2>
+        <span class="badge">Web App / PWA</span>
+      </div>
+      <p>Apple restricts direct APK-style downloads on iOS, so you can install MusicNoAd as a Home Screen Web App right from Safari:</p>
+      <ol class="steps">
+        <li>Tap <b>Open YouTube Music</b> below in <b>Safari</b> (or Brave Browser for built-in ad blocking &amp; background audio on iOS).</li>
+        <li>Tap the <b>Share</b> button at the bottom of Safari.</li>
+        <li>Choose <b>Add to Home Screen</b> to pin it like a native app.</li>
+      </ol>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://music.youtube.com" rel="noopener">Open YouTube Music</a>
+        <a class="btn btn--ghost" href="https://brave.com/download/" rel="noopener">Get Brave for iOS (Ad-free + BG)</a>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+  fetch("https://api.github.com/repos/johnnp2010/MusicNoAd/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+    .then(r => r.ok ? r.json() : null)
+    .then(rel => {
+      if (!rel || !rel.assets) return;
+      const apk = rel.assets.find(a => /\.apk$/i.test(a.name));
+      if (!apk) return;
+      const btn = document.getElementById("apk-btn");
+      btn.href = apk.browser_download_url;
+      btn.textContent = `Download Android APK (${(apk.size / 1048576).toFixed(1)} MB)`;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>

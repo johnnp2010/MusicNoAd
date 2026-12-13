@@ -555,6 +555,7 @@ h2 {
 .dl__small { max-width: 520px; margin: 18px auto 0; font-size: 13.5px; color: var(--muted); }
 .dl__small a, .build p a { color: var(--ink-2); text-underline-offset: 3px; }
 .platforms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
+.platforms--mobile { grid-template-columns: repeat(2, 1fr); margin-top: 12px; }
 .platform {
   display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 14px 18px; border-radius: 18px;
   text-decoration: none; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line-2);

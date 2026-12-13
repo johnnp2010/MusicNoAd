@@ -1,0 +1,51 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build Android APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+
+      - name: Copy APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk MusicNoAd-android.apk
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: android-apk
+          path: MusicNoAd-android.apk
+          if-no-files-found: error
+
+      - name: Attach APK to latest GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag=$(gh release view --json tagName -q .tagName 2>/dev/null || true)
+          if [ -n "$tag" ]; then
+            gh release upload "$tag" MusicNoAd-android.apk --clobber
+          else
+            echo "No published release found yet; APK is available in workflow artifacts."
+          fi
