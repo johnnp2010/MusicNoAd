@@ -2009,7 +2009,7 @@ mod tab_icons {
 
 impl SettingsTab {
     /// In the order they're listed.
-    pub(super) const ALL: [Self; 18] = [
+    pub(super) const ALL: [Self; 16] = [
         Self::Playback,
         Self::Sound,
         Self::Equalizer,
