@@ -1079,7 +1079,7 @@ impl App {
         let get = |k: &str| storage.and_then(|s| s.get_string(k));
         // Dev hook: YTM_FONT=<font name> tries a font without saving it.
         theme::set_font_choice(&dev_var("YTM_FONT").map(str::to_owned).or_else(|| get("font")).unwrap_or_default());
-        let discord_enabled = get("discord_enabled").is_none_or(|v| v == "1");
+        let discord_enabled = false;
         let remote_enabled = get("remote_enabled").is_some_and(|v| v == "1");
         let app_icon = crate::appicon::load(backend.data_dir());
         let offline_playlist_scope = backend.playlist_cache_scope();

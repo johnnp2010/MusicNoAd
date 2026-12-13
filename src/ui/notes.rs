@@ -254,6 +254,7 @@ fn hline(ui: &mut Ui) {
     ui.painter().rect_filled(r, 0.0, rule_color());
 }
 
+#[allow(dead_code)]
 pub fn github_link(ui: &mut Ui) {
     ui.hyperlink_to(egui::RichText::new(crate::tr!("window-release-notes-github")).font(theme::regular(13.0)).color(link_color()), crate::update::RELEASES);
 }
@@ -324,7 +325,6 @@ pub fn dialog(app: &mut App, ctx: &egui::Context) {
                     }
                 }
                 ui.add_space(8.0);
-                github_link(ui);
             });
         });
         hline(ui);

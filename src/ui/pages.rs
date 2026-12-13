@@ -2021,7 +2021,6 @@ impl SettingsTab {
         Self::AppIcon,
         Self::Account,
         Self::Connections,
-        Self::Discord,
         Self::General,
         Self::Downloads,
         Self::Shortcuts,
@@ -2035,7 +2034,7 @@ impl SettingsTab {
         [
             (tr!("settings-group-listening"), &[Playback, Sound, Equalizer, Lyrics, Videos, Content]),
             (tr!("settings-group-look"), &[Themes, Appearance, Mini, AppIcon]),
-            (tr!("settings-group-accounts"), &[Account, Connections, Discord]),
+            (tr!("settings-group-accounts"), &[Account, Connections]),
             (tr!("settings-group-app"), &[General, Downloads, Shortcuts, Advanced, About]),
         ]
     }
@@ -2476,7 +2475,6 @@ fn settings_tab(app: &mut App, ui: &mut Ui, tab: SettingsTab) {
             settings_storage(app, ui);
         }
         SettingsTab::About => {
-            settings_updates(app, ui);
             settings_about(app, ui);
             if !filtering() {
                 settings_sign_off(app, ui);
@@ -3971,6 +3969,7 @@ fn settings_connections(app: &mut App, ui: &mut Ui) {
 }
 
 /// Settings › Updates.
+#[allow(dead_code)]
 fn settings_updates(app: &mut App, ui: &mut Ui) {
     let state = app.updater.as_ref().map(|u| u.state());
     let installed = super::updatable();
@@ -4069,8 +4068,6 @@ fn settings_updates(app: &mut App, ui: &mut Ui) {
                     ui.add_space(24.0);
                     ui.vertical(|ui| {
                         crate::ui::notes::show(ui, &crate::ui::notes::parse(&md), 13.5);
-                        ui.add_space(6.0);
-                        crate::ui::notes::github_link(ui);
                     });
                 });
             }
@@ -4188,19 +4185,12 @@ fn settings_about(app: &mut App, ui: &mut Ui) {
     });
 }
 
-/// The last thing on the page: the app icon, its name and its download count.
+/// The last thing on the page: the app icon and its name.
 fn settings_sign_off(app: &mut App, ui: &mut Ui) {
-    let downloads = app.updater.as_ref().and_then(|u| u.downloads());
-    let text = match downloads {
-        // The number for the language to pick its plural by; shown with its separators.
-        Some(n) => tr!("settings-downloads-and-counting", count = n, shown = thousands(n)),
-        None => tr!("settings-counting-downloads").to_owned(),
-    };
     ui.add_space(40.0);
-    let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 96.0), Sense::hover());
+    let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 74.0), Sense::hover());
     icon_at(ui, crate::appicon::get(app.app_icon), Rect::from_center_size(pos2(rect.center().x, rect.top() + 22.0), vec2(44.0, 44.0)));
     ui.painter().text(pos2(rect.center().x, rect.top() + 58.0), Align2::CENTER_CENTER, "ytm-rs", theme::bold(17.0), theme::text());
-    ui.painter().text(pos2(rect.center().x, rect.top() + 82.0), Align2::CENTER_CENTER, text, theme::regular(13.0), theme::text_dim());
 }
 
 /// Settings › Network: the stream fallback, proxy, and connection test.
