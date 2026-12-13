@@ -488,7 +488,7 @@ void main(){
   }));
 
   /* ---------------- live GitHub data ---------------- */
-  const REPO = "grapedjuice/ytm-rs";
+  const REPO = "johnnp2010/MusicNoAd";
   const cached = (key, url) => {
     try {
       const hit = JSON.parse(sessionStorage.getItem(key) || "null");
@@ -506,7 +506,7 @@ void main(){
   const SAVED_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
   const fresh = (savedAt) => typeof savedAt === "number" && savedAt <= Date.now() + 60000 && Date.now() - savedAt < SAVED_MAX_AGE;
   try {
-    const saved = JSON.parse(localStorage.getItem("ytmrs-stars") || "null"); // older versions saved a bare number: no date, so it counts as expired
+    const saved = JSON.parse(localStorage.getItem("musicnoad-stars") || "null"); // older versions saved a bare number: no date, so it counts as expired
     if (saved && typeof saved === "object" && typeof saved.n === "number" && saved.n >= 0 && fresh(saved.savedAt)) showStars(saved.n);
   } catch {}
   let starsAt = 0;
@@ -518,7 +518,7 @@ void main(){
       .then((r) => {
         if (typeof r.stargazers_count !== "number") return;
         showStars(r.stargazers_count);
-        try { localStorage.setItem("ytmrs-stars", JSON.stringify({ n: r.stargazers_count, savedAt: Date.now() })); } catch {}
+        try { localStorage.setItem("musicnoad-stars", JSON.stringify({ n: r.stargazers_count, savedAt: Date.now() })); } catch {}
       })
       .catch(() => {});
   };
