@@ -117,18 +117,18 @@
   function heroArt() {
     const c = document.createElement("canvas"); c.width = c.height = 512;
     const g = c.getContext("2d");
-    g.fillStyle = "#2a0407"; g.fillRect(0, 0, 512, 512);
+    g.fillStyle = "#04122a"; g.fillRect(0, 0, 512, 512);
     const blob = (x, y, r, col) => {
       const gr = g.createRadialGradient(x * 512, y * 512, 0, x * 512, y * 512, r * 512);
       gr.addColorStop(0, col); gr.addColorStop(1, "rgba(0,0,0,0)");
       g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
     };
-    blob(0.28, 0.32, 0.5, "#ff1a2b");
-    blob(0.78, 0.26, 0.38, "#ff8a1f");
-    blob(0.62, 0.82, 0.42, "#ff3d7f");
-    blob(0.12, 0.86, 0.36, "#4a0c33");
-    blob(0.52, 0.5, 0.16, "#ffd2a6");
-    blob(0.9, 0.7, 0.3, "#b3122a");
+    blob(0.28, 0.32, 0.5, "#0284c7");
+    blob(0.78, 0.26, 0.38, "#06b6d4");
+    blob(0.62, 0.82, 0.42, "#3b82f6");
+    blob(0.12, 0.86, 0.36, "#0f172a");
+    blob(0.52, 0.5, 0.16, "#7dd3fc");
+    blob(0.9, 0.7, 0.3, "#1d4ed8");
     return c;
   }
 
@@ -448,8 +448,8 @@ void main(){
         pu.style.setProperty("--pc", color); pu.style.setProperty("--delay", `${(i * 0.55).toFixed(2)}s`); pu.style.setProperty("--d", `${3.2 + (i % 3) * 0.5}s`);
         svg.appendChild(pu);
       };
-      $$('[data-node="in"]', beams).forEach((n, i) => add(curve(pt(n.getBoundingClientRect(), "r"), pt(hub, "l")), i, "#ffb347"));
-      $$('[data-node="out"]', beams).forEach((n, i) => add(curve(pt(hub, "r"), pt(n.getBoundingClientRect(), "l")), i + 3, "#ff3b3b"));
+      $$('[data-node="in"]', beams).forEach((n, i) => add(curve(pt(n.getBoundingClientRect(), "r"), pt(hub, "l")), i, "#22d3ee"));
+      $$('[data-node="out"]', beams).forEach((n, i) => add(curve(pt(hub, "r"), pt(n.getBoundingClientRect(), "l")), i + 3, "#3b82f6"));
     };
     new ResizeObserver(build).observe(beams);
   }
