@@ -545,13 +545,13 @@ void main(){
     $$("[data-rel]").forEach((el) => (el.hidden = false));
   };
   try {
-    const saved = JSON.parse(localStorage.getItem("ytmrs-release-seen") || "null");
+    const saved = JSON.parse(localStorage.getItem("musicnoad-release-seen") || "null");
     if (saved && typeof saved.tag === "string" && fresh(saved.savedAt)) showRelease(saved.tag, saved.at);
   } catch {}
-  cached("ytmrs-release", `https://api.github.com/repos/${REPO}/releases/latest`).then((rel) => {
+  cached("musicnoad-release", `https://api.github.com/repos/${REPO}/releases/latest`).then((rel) => {
     if (!rel || !rel.tag_name) return;
     showRelease(rel.tag_name, rel.published_at);
-    try { localStorage.setItem("ytmrs-release-seen", JSON.stringify({ tag: rel.tag_name, at: rel.published_at || null, savedAt: Date.now() })); } catch {}
+    try { localStorage.setItem("musicnoad-release-seen", JSON.stringify({ tag: rel.tag_name, at: rel.published_at || null, savedAt: Date.now() })); } catch {}
     const assets = rel.assets || [];
     const find = (re) => assets.find((a) => re.test(a.name));
     const builds = {
