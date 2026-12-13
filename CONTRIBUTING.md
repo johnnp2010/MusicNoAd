@@ -1,4 +1,4 @@
-# Contributing to ytm-rs
+# Contributing to musicnoad
 
 Thanks for helping out! Bug reports, ideas, fixes, features and translations are all welcome.
 
