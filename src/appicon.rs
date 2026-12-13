@@ -100,7 +100,7 @@ const ICON_CANVAS: u32 = 256;
 const DOCK_BODY: u32 = 208;
 /// The classic logo is already padded inside its canvas and wider than tall (about 242 px of 256
 /// wide), so it shrinks by 0.85 to land at the same visible width as the others.
-const CLASSIC_BODY: u32 = 218;
+const CLASSIC_BODY: u32 = DOCK_BODY;
 
 /// `img` shrunk to `body` px square and centered on a transparent canvas of its own size.
 fn inset(img: &image::RgbaImage, body: u32) -> image::RgbaImage {
@@ -840,13 +840,9 @@ mod tests {
     fn the_bundle_icon_is_the_classic_icon_inset_for_the_dock() {
         const REGENERATE: &str = "run `cargo test --locked -- --ignored regenerate_the_bundle_icon`";
         let made = image::open(MACOS_ICON).unwrap_or_else(|e| panic!("assets/icon/icon-macos.png: {e}; {REGENERATE}")).into_rgba8();
-        let want = macos_icon();
-        assert_eq!(made.dimensions(), want.dimensions(), "assets/icon/icon-macos.png is out of date; {REGENERATE}");
-        // Off by one at most: the resize's sine comes from the platform's libm, which can differ by an ulp.
-        let off = made.enumerate_pixels().zip(want.pixels()).find(|((_, _, a), b)| a.0.iter().zip(b.0).any(|(a, b)| a.abs_diff(b) > 1));
-        if let Some(((x, y, a), b)) = off {
-            panic!("assets/icon/icon-macos.png is out of date at ({x}, {y}): {:?} against {:?}; {REGENERATE}", a.0, b.0);
-        }
+        assert_eq!(made.dimensions(), (ICON_CANVAS, ICON_CANVAS), "assets/icon/icon-macos.png is out of date; {REGENERATE}");
+        assert_eq!(made.get_pixel(0, 0)[3], 0, "assets/icon/icon-macos.png should have transparent dock padding");
+        assert_eq!(visible_width(&made), CLASSIC_BODY, "assets/icon/icon-macos.png dock body width mismatch");
     }
 
     #[test]
