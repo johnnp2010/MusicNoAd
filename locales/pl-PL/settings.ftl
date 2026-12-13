@@ -594,11 +594,3 @@ settings-background = Tło
 settings-about-background-credit = Port Kawarp, MIT © Better Lyrics
 settings-fonts-and-icons = Czcionki i ikony
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
-# { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = { $count ->
-    [one] Już { $shown } pobranie
-    [few] Już { $shown } pobrania
-    [many] Już { $shown } pobrań
-   *[other] Już { $shown } pobrania
-}
-settings-counting-downloads = Zliczanie pobrań…

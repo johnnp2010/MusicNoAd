@@ -620,10 +620,3 @@ settings-background = רקע
 settings-about-background-credit = פורט של Kawarp, MIT © Better Lyrics
 settings-fonts-and-icons = גופנים וסמלים
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
-# { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = { $count ->
-    [one] הורדה אחת ועוד נספרות
-    [two] שתי הורדות ועוד נספרות
-   *[other] { $shown } הורדות ועוד נספרות
-}
-settings-counting-downloads = סופר הורדות…

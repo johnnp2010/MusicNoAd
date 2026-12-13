@@ -623,13 +623,3 @@ settings-background = الخلفية
 settings-about-background-credit = منفذ منقول من Kawarp، رخصة MIT © Better Lyrics
 settings-fonts-and-icons = الخطوط والأيقونات
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
-# { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = { $count ->
-    [zero] لم يتم تنزيل أي عنصر بعد
-    [one] تنزيل واحد والعدد في ازدياد
-    [two] تنزيلان والعدد في ازدياد
-    [few] { $shown } تنزيلات والعدد في ازدياد
-    [many] { $shown } تنزيلًا والعدد في ازدياد
-   *[other] { $shown } تنزيل والعدد في ازدياد
-}
-settings-counting-downloads = جارٍ حساب التنزيلات…
